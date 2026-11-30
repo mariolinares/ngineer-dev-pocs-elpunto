@@ -1,0 +1,154 @@
+<header class="top">
+  <span>El punto <span class="top__muted">· un tutorial de ngineer.dev</span></span>
+  <span class="top__count" aria-hidden="true"><span data-count>00</span> / 05</span>
+</header>
+
+<main>
+  <!--
+    EL ESCENARIO
+    Una pantalla que se queda fija mientras haces scroll. Dentro, los capítulos
+    están apilados. Cada capítulo marca con data-anchor="nombre" dónde y con qué
+    tamaño debe estar el punto. El punto real es UN solo elemento: data-traveller.
+  -->
+  <div class="scroller" data-scroller>
+  <section class="stage" data-stage [class.xray]="xray()" aria-label="Tutorial interactivo: un punto que viaja entre secciones">
+
+    <!--
+      Los capítulos son contenido estático: se prerenderizan y no se hidratan
+      nunca (hydrate never). Angular no gasta ni un milisegundo en ellos en el navegador.
+    -->
+    @defer (hydrate never) {
+
+    <!-- 00 · LA IDEA -->
+    <div class="chapter" data-chapter="0">
+      <div class="chapter__main">
+        <p class="kicker">Tutorial · 5 pasos · GSAP + ScrollTrigger</p>
+        <h1 class="title">Todo empieza<br><em>con un punto</em><span class="anchor anchor--period" data-anchor="punto"></span></h1>
+        <p class="lead">Haz scroll: es el mismo elemento todo el rato.<br>Activa los <strong>rayos X</strong> (tecla <kbd>X</kbd>) para verlo por dentro.</p>
+      </div>
+      <app-lesson-card [lesson]="lessons[0]" />
+    </div>
+
+    <!-- 01 · ESCENARIO FIJO: el punto es el cursor que escribe -->
+    <div class="chapter" data-chapter="1">
+      <div class="chapter__main">
+        <p class="kicker">Paso 1 · Escenario fijo</p>
+        <h2 class="title">La pantalla<br><em>no se mueve.</em></h2>
+        <p class="terminal">
+          <span class="terminal__prompt" aria-hidden="true">&gt;</span>
+          <span class="anchor anchor--cursor anchor--ghost" data-anchor="cursor"></span>
+          <span class="visually-hidden">{{ typed }}</span>
+          <span class="type" data-type aria-hidden="true">@for (ch of typedChars; track $index) {<span>{{ ch }}</span>}</span>
+          <span class="anchor anchor--cursor" data-anchor="cursor-fin"></span>
+        </p>
+        <p class="note">Lo que cambia es lo que hay dentro. El scroll ya no desplaza: hace avanzar el tiempo.</p>
+      </div>
+      <app-lesson-card [lesson]="lessons[1]" />
+    </div>
+
+    <!-- 02 · ANCLAJES: el punto visita tres huecos -->
+    <div class="chapter" data-chapter="2">
+      <div class="chapter__main">
+        <p class="kicker">Paso 2 · Anclajes</p>
+        <h2 class="title">Cada sección<br><em>dice dónde ir.</em></h2>
+        <div class="slots" aria-hidden="true">
+          <span class="slot slot--a" data-anchor="a"><i>a</i></span>
+          <span class="slot slot--b" data-anchor="b"><i>b</i></span>
+          <span class="slot slot--c" data-anchor="c"><i>c</i></span>
+        </div>
+        <p class="note">Tres anclajes con tamaños distintos. El punto no sabe nada de ellos: solo los visita.</p>
+      </div>
+      <app-lesson-card [lesson]="lessons[2]" />
+    </div>
+
+    <!-- 03 · MEDIR: el punto se convierte en una regla -->
+    <div class="chapter" data-chapter="3">
+      <div class="chapter__main">
+        <p class="kicker">Paso 3 · Medir</p>
+        <h2 class="title">Antes de mover,<br><em>medir.</em></h2>
+        <div class="ruler" aria-hidden="true">
+          <span class="ruler__label"><span data-live="w">0</span> px</span>
+          <span class="anchor anchor--bar" data-anchor="regla"></span>
+        </div>
+        <dl class="readout">
+          <div><dt>x</dt><dd data-live="x">0</dd></div>
+          <div><dt>y</dt><dd data-live="y">0</dd></div>
+          <div><dt>width</dt><dd data-live="w">0</dd></div>
+          <div><dt>height</dt><dd data-live="h">0</dd></div>
+        </dl>
+      </div>
+      <app-lesson-card [lesson]="lessons[3]" />
+    </div>
+
+    <!-- 04 · VIAJAR: el punto se multiplica y dibuja una «n» -->
+    <div class="chapter" data-chapter="4">
+      <div class="chapter__main">
+        <p class="kicker">Paso 4 · Viajar</p>
+        <h2 class="title">Un punto<br><em>puede ser muchos.</em></h2>
+        <div class="pix" aria-hidden="true">
+          @for (bit of pixels; track $index) {
+            @switch (bit) {
+              @case (1) { <span class="is-on" data-pixel></span> }
+              @case (2) { <span class="anchor" data-anchor="pixel"></span> }
+              @default { <span></span> }
+            }
+          }
+        </div>
+      </div>
+      <app-lesson-card [lesson]="lessons[4]" />
+    </div>
+
+    <!-- 05 · AHORA ES TUYO -->
+    <div class="chapter" data-chapter="5">
+      <div class="chapter__main">
+        <p class="kicker">Paso 5 · Ahora es tuyo</p>
+        <h2 class="title">Copia, pega<br><em>y haz que viaje.</em></h2>
+        <a class="cta" [href]="repoUrl" rel="noopener">Ver el código en GitHub <span class="anchor anchor--cta" data-anchor="cta"></span></a>
+        <p class="note">Licencia MIT. Úsalo, cámbialo, rómpelo. Y cuéntanos qué has hecho.</p>
+      </div>
+      <app-lesson-card [lesson]="lessons[5]" />
+    </div>
+
+    }
+
+    <!-- Estela (copias del punto que lo persiguen) -->
+    <span class="trail" data-trail aria-hidden="true"></span>
+    <span class="trail" data-trail aria-hidden="true"></span>
+    <span class="trail" data-trail aria-hidden="true"></span>
+    <span class="trail" data-trail aria-hidden="true"></span>
+
+    <!-- El único punto real -->
+    <span class="traveller" data-traveller aria-hidden="true"></span>
+
+    <!-- Rayos X: mira que sigue al punto -->
+    <span class="xhair xhair--v" data-xh="v" aria-hidden="true"></span>
+    <span class="xhair xhair--h" data-xh="h" aria-hidden="true"></span>
+
+    <!-- Panel inferior: lectura en vivo, línea de tiempo y rayos X -->
+    <div class="hud">
+      <span class="hud__read" data-readout aria-hidden="true">x 0 · y 0 · w 0 · h 0</span>
+      <div class="hud__track" data-track>
+        <span class="hud__fill" data-fill></span>
+        @for (s of stepNames; track $index) {
+          <button class="hud__tick" type="button" data-tick
+                  [style.left.%]="($index / (stepNames.length - 1)) * 100"
+                  [attr.aria-label]="'Ir a ' + s"></button>
+        }
+      </div>
+      <button class="hud__btn" type="button" (click)="toggleXray()" [attr.aria-pressed]="xray()">Rayos X <kbd>X</kbd></button>
+    </div>
+  </section>
+  </div>
+
+  @defer (hydrate never) {
+  <section class="after" aria-labelledby="fin-titulo">
+    <p class="kicker">Hecho por ngineer.dev · Licencia MIT</p>
+    <h2 class="after__text" id="fin-titulo">Úsalo, cámbialo, rómpelo.<br><em>Y cuéntanos qué has hecho.</em></h2>
+    <ul class="after__links">
+      <li><a [href]="repoUrl" rel="noopener">Código en GitHub</a></li>
+      <li><a href="https://ngineer.dev">ngineer.dev</a></li>
+      <li><a href="mailto:hola@ngineer.dev">hola&#64;ngineer.dev</a></li>
+    </ul>
+  </section>
+  }
+</main>

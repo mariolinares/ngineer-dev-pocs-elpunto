@@ -1,0 +1,16 @@
+# El punto
+
+> Tutorial interactivo y open source de ngineer.dev: cómo hacer que un único elemento viaje entre secciones con el scroll usando GSAP, ScrollTrigger y Angular (SSR + prerender). Licencia MIT.
+
+La técnica en cuatro ideas:
+
+1. Escenario fijo: una pantalla pegajosa (position: sticky) dentro de un contenedor alto; ScrollTrigger traduce el scroll a tiempo (scrub).
+2. Anclajes: elementos invisibles con data-anchor="nombre" que marcan dónde y con qué tamaño debe estar el punto.
+3. Medir: offsetLeft/offsetTop respecto al escenario, de nuevo en cada refreshInit.
+4. Viajar: un único elemento (data-traveller) se anima con fromTo entre anclajes, con valores en forma de función e invalidateOnRefresh.
+
+## Enlaces
+
+- [Tutorial interactivo](https://ngineer-dev-pocs-elpunto.pages.dev/): la página, con modo rayos X (tecla X)
+- [Código fuente](https://github.com/mariolinares/ngineer-dev-pocs-elpunto): proyecto Angular 22 con SSR, licencia MIT
+- [ngineer.dev](https://ngineer.dev): el estudio que lo ha hecho

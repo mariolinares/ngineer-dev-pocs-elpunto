@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ngineer-dev-pocs-elpunto.pages.dev/sitemap.xml
