@@ -11,6 +11,6 @@ La técnica en cuatro ideas:
 
 ## Enlaces
 
-- [Tutorial interactivo](https://ngineer-dev-pocs-elpunto.pages.dev/): la página, con modo rayos X (tecla X)
+- [Tutorial interactivo](https://ngineer-dev-pocs-elpunto.mariolinaresparra720.workers.dev/): la página, con modo rayos X (tecla X)
 - [Código fuente](https://github.com/mariolinares/ngineer-dev-pocs-elpunto): proyecto Angular 22 con SSR, licencia MIT
 - [ngineer.dev](https://ngineer.dev): el estudio que lo ha hecho

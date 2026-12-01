@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ngineer-dev-pocs-elpunto.pages.dev/sitemap.xml
+Sitemap: https://ngineer-dev-pocs-elpunto.mariolinaresparra720.workers.dev/sitemap.xml

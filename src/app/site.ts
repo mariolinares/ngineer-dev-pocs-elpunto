@@ -4,7 +4,7 @@
  * (Recuerda cambiarlos también en public/robots.txt y public/sitemap.xml).
  */
 export const SITE = {
-  url: 'https://ngineer-dev-pocs-elpunto.pages.dev',
+  url: 'https://ngineer-dev-pocs-elpunto.mariolinaresparra720.workers.dev',
   repoUrl: 'https://github.com/mariolinares/ngineer-dev-pocs-elpunto',
   name: 'El punto',
   title: 'El punto · Tutorial de animación con scroll en GSAP y Angular',
